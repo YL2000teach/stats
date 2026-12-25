@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>קשר חזק לא אומר קו תלול</title>
+<title>שיפוע וחוזק הקשר</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Secular+One&display=swap" rel="stylesheet">
@@ -79,7 +79,7 @@ input.sl::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:v
 <body>
 <div class="app">
   <a class="back" href="index.html">→ כל הסימולציות</a>
-  <h1>קשר חזק לא אומר קו תלול</h1>
+  <h1>שיפוע וחוזק הקשר</h1>
   <p class="lead">כל נקודה היא תלמיד: דקות תרגול ביום וציון במבחן.</p>
   <section class="panel" aria-label="תרשים פיזור">
     <div class="phead"><span class="chips" id="chA"></span></div>
@@ -122,7 +122,7 @@ const tf=(x,d)=>String(+f(x,d));
 function strength(r){return r>=0.99?'קשר מושלם':r>=0.5?'קשר חזק':r>=0.3?'קשר בינוני':'קשר חלש';}
 function plotSize(id){
   // fixed size (not tied to the height of the text below), so the plots never resize while sliding
-  return Math.min(document.getElementById(id).clientWidth,440);
+  return Math.min(document.getElementById(id).clientWidth,440,Math.max(300,innerHeight-270));
 }
 function draw(k,m,col){
   const S=plotSize('plot'+k),pad=38,bot=36,inner=S-pad-bot+26,sx=v=>pad+v/100*(S-pad-10),sy=v=>10+(inner-10)*(1-v/100);
@@ -144,8 +144,8 @@ function draw(k,m,col){
 const chip=(t,v,live)=>`<span class="chip ${live?'live':'fixed'}">${t?t+' ':''}<bdi dir="ltr">${v}</bdi>${live?'':' · קבוע'}</span>`;
 function render(){
   const r=st.r,zero=r===0,mx=bMax(r);
-  if(!zero&&Math.abs(st.bA)>mx+1e-9){st.bA=Math.sign(st.bA)*mx;jumped=true;}
-  const b=zero?0:st.bA,neg=b<0,undef=!zero&&b===0;   // the chosen slope is kept while r = 0 is shown
+  jumped=!zero&&Math.abs(st.bA)>mx+1e-9;
+  const b=zero?0:Math.max(-mx,Math.min(mx,st.bA)),neg=b<0,undef=!zero&&b===0;   // the chosen slope is kept while r = 0 is shown
   draw('A',model(r,b),'var(--A)');
   const rTxt=(neg?'-':'')+f(r,2);
   document.getElementById('chA').innerHTML=(undef?'<span class="chip live"><bdi dir="ltr">r</bdi> לא מוגדר</span>':chip('','r = '+rTxt,true));
@@ -153,8 +153,8 @@ function render(){
   const pct=v=>(v+B_MAX)/(2*B_MAX)*100,lo=pct(Math.min(0,b)),hi=pct(Math.max(0,b)),l=pct(-mx),h=pct(mx);
   sl.style.setProperty('--trk',`linear-gradient(to right,transparent 0 ${l}%,var(--grid) ${l}% ${lo}%,var(--A) ${lo}% ${hi}%,var(--grid) ${hi}% ${h}%,transparent ${h}% 100%),repeating-linear-gradient(135deg,var(--muted) 0 3px,var(--paper) 3px 7px)`);document.getElementById('oA').textContent=f(b,2);
   document.getElementById('rb').innerHTML=R_OPTS.map(o=>`<button data-r="${o}" aria-pressed="${o===r}"><bdi dir="ltr">${neg&&o?'-':''}${o}</bdi></button>`).join(' ');
-  document.getElementById('rb').querySelectorAll('button').forEach(x=>x.onclick=()=>{st.r=+x.dataset.r;render();});
-  document.getElementById('lim').textContent=zero?'כש-r = 0 השיפוע הוא 0.':undef?'כל הציונים זהים.':jumped?'השיפוע הוקטן כדי שהציונים יישארו בין 0 ל-100.':'';
+  document.getElementById('rb').querySelectorAll('button').forEach(x=>x.onclick=()=>{st.r=+x.dataset.r;render();document.querySelector(`#rb [data-r="${st.r}"]`).focus();});
+  document.getElementById('lim').textContent=zero?'כש-r = 0 השיפוע הוא 0.':undef?'כל הציונים זהים.':jumped?'השיפוע נעצר כאן כדי שהציונים יישארו בין 0 ל-100.':'';
   jumped=false;
   const p10=Math.abs(b)*10,mA=document.getElementById('mA');
   if(zero){mA.innerHTML=
@@ -164,15 +164,15 @@ function render(){
     `<p class="ch"><span class="h">בכמה? </span>השיפוע הוא 0: כל התלמידים קיבלו אותו ציון.</p>`+
     `<p class="ch"><span class="h">כמה בטוח? </span>אין שונות בציונים, ולכן אי אפשר לחשב את r. זה לא אותו דבר כמו <bdi dir="ltr">r = 0</bdi>.</p>`;return;}
   mA.innerHTML=
-    `<p class="ch"><span class="h">בכמה? </span>על כל 10 דקות תרגול נוספות, הציון ${neg?'נמוך':'גבוה'} בממוצע ב-${tf(p10,1)} נקודות. ${p10<3?'השיפוע קטן.':p10<8?'השיפוע בינוני.':'השיפוע גדול.'}</p>`+
+    `<p class="ch"><span class="h">בכמה? </span>על כל 10 דקות תרגול נוספות, הציון ${neg?'נמוך':'גבוה'} בממוצע ${tf(p10,1)==='1'?'בנקודה אחת':'ב-'+tf(p10,1)+' נקודות'}. ${p10<3?'השיפוע קטן.':p10<8?'השיפוע בינוני.':'השיפוע גדול.'}</p>`+
     `<p class="ch"><span class="h">כמה בטוח? </span><bdi dir="ltr">r = ${rTxt}</bdi>, ${strength(r)}${neg?' ושלילי':''}. `+
     (r>=0.99?'כל התלמידים נמצאים בדיוק על הקו: אם יודעים כמה תלמיד תרגל, יודעים מה הציון שלו.'
       :r>=0.8?'רוב התלמידים קרובים לקו: אם יודעים כמה תלמיד תרגל, אפשר לנחש את הציון שלו די טוב.'
       :r>=0.5?'חלק מהתלמידים רחוקים מהקו: הניחוש לפי זמן התרגול כבר פחות מדויק.'
-      :r>=0.3?`הרבה תלמידים רחוקים מהקו: יש מי שתרגלו הרבה וקיבלו ציון ${neg?'גבוה':'נמוך'}, ולהפך.`
+      :r>=0.3?'הנקודות מפוזרות מאוד סביב הקו, ביחס לטווח הציונים. הניחוש לפי זמן התרגול לא מדויק.'
       :'הנקודות כמעט לא מסודרות סביב הקו: לפי זמן התרגול כמעט אי אפשר לנחש את הציון.')+`</p>`;
 }
-document.getElementById('sA').oninput=e=>{const m=bMax(st.r);st.bA=Math.max(-m,Math.min(m,+e.target.value));render();};
+document.getElementById('sA').oninput=e=>{st.bA=+e.target.value;render();};
 document.getElementById('tg').onclick=e=>{const m=document.getElementById('mA');m.hidden=!m.hidden;e.target.textContent=m.hidden?'הצגת הסבר':'הסתרת הסבר';e.target.setAttribute('aria-expanded',!m.hidden);};
 document.getElementById('rs').onclick=()=>{st={bA:0.3,r:0.85};jumped=false;if(!document.getElementById('mA').hidden)document.getElementById('tg').click();render();};
 render();
