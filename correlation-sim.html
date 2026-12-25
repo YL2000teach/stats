@@ -20,7 +20,7 @@
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Assistant",Arial,sans-serif;font-size:16px;line-height:1.45}
-.app{max-width:1300px;margin:0 auto;padding:14px 14px 30px}
+.app{max-width:560px;margin:0 auto;padding:14px 14px 30px}
 .mnote{background:var(--warnbg);border-radius:8px;padding:8px 10px;margin:0 0 10px;font-size:.95rem}
 .back{display:inline-block;font-size:.9rem;font-weight:600;color:var(--muted);text-decoration:none;margin-bottom:2px}
 .back:hover{color:var(--accent);text-decoration:underline}
@@ -33,13 +33,12 @@ h1{font-family:"Secular One","Assistant",Arial,sans-serif;font-weight:400;font-s
 .intro .ex{color:var(--muted);font-size:.93rem}
 @media (min-width:900px){.intro{grid-template-columns:1fr 1fr}.intro .ex{grid-column:1/-1}}
 .one{display:grid;gap:12px 20px;grid-template-columns:minmax(0,1fr)}
-@media (min-width:760px){.one{grid-template-columns:minmax(0,440px) minmax(0,1fr)}}
 .side{display:flex;flex-direction:column;gap:10px}
 .panel{background:var(--paper);border:1px solid var(--grid);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;min-height:0}
-.phead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.phead{display:flex;justify-content:center;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
 .pname{font-family:"Secular One","Assistant",Arial,sans-serif;font-size:1.15rem}
 .chips{display:flex;gap:6px;direction:rtl}
-.chip{font-weight:700;border-radius:999px;padding:2px 10px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip{font-size:1.3rem;font-weight:700;border-radius:999px;padding:2px 10px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .chip.live{background:var(--warnbg)}
 .chip.fixed{background:var(--fixbg);color:var(--muted)}
 .chip bdi{direction:ltr}
@@ -55,12 +54,14 @@ input.sl::-webkit-slider-runnable-track{height:10px;border-radius:5px;background
 input.sl::-moz-range-track{height:10px;border-radius:5px;background:var(--trk)}
 input.sl::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;background:var(--A);border:3px solid var(--paper);box-shadow:0 0 0 1.5px var(--A);margin-top:-6px;cursor:pointer}
 input.sl::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--A);border:3px solid var(--paper);box-shadow:0 0 0 1.5px var(--A);cursor:pointer}
-.mean{min-height:9.6em;display:grid;gap:6px;align-content:start}
+.mean{display:grid;gap:6px;margin-top:10px}
+.mean[hidden]{display:none}
+.tog{align-self:center;margin-top:4px;font:inherit;font-weight:700;border:1.5px solid var(--A);border-radius:999px;padding:5px 18px;background:var(--paper);color:var(--accent);cursor:pointer}
 .rbtns{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
 .rbtns .lbl{font-weight:700}
 .rbtns button{font:inherit;font-weight:700;border:1.5px solid var(--grid);border-radius:999px;padding:3px 12px;background:var(--paper);color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums}
 .rbtns button[aria-pressed="true"]{background:var(--A);border-color:var(--A);color:var(--paper)}
-.lim{color:var(--muted);font-size:.86rem;line-height:1.3;margin:4px 0 0;min-height:5.2em}
+.lim{color:var(--muted);font-size:.86rem;line-height:1.3;margin:4px 0 0;min-height:1.4em;text-align:center}
 .notes{font-size:.9rem;color:var(--muted);border-top:1px solid var(--grid);padding-top:8px;display:grid;gap:6px}
 .notes p{margin:0}.notes b{color:var(--ink)}
 .mean p{margin:0;line-height:1.4}
@@ -75,32 +76,21 @@ input.sl::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:v
 </head>
 <body>
 <div class="app">
-  <p class="mnote">מומלץ לעבוד במחשב: שם התרשים וההסברים נראים יחד.</p>
   <a class="back" href="index.html">→ כל הסימולציות</a>
   <h1>קשר חזק לא אומר קו תלול</h1>
-  <p class="lead">כמה דקות תלמידים מתרגלים ביום, ואיזה ציון הם מקבלים במבחן. כל נקודה היא תלמיד.</p>
-  <section class="intro" aria-label="ההבדל בין שיפוע לחוזק הקשר">
-    <p><b class="q">השיפוע עונה על השאלה "בכמה?"</b> כשזמן התרגול עולה, בכמה עולה הציון בממוצע? קו תלול: כל דקת תרגול שווה הרבה נקודות. קו שטוח: כל דקה שווה מעט.</p>
-    <p><b class="q">חוזק הקשר (r) עונה על השאלה "כמה בטוח?"</b> עד כמה כל התלמידים מתנהגים לפי אותו כלל? קשר חזק: אם יודעים כמה תלמיד תרגל, אפשר לנחש את הציון שלו די בדיוק. קשר חלש: הניחוש יכול לטעות בהרבה.</p>
-    <p class="ex">דוגמה: אם כל 10 דקות תרגול מוסיפות לכל תלמיד בדיוק 3 נקודות, ההשפעה קטנה (שיפוע קטן) אבל הקשר מושלם (r = 1). אם בממוצע הן מוסיפות הרבה נקודות, אבל יש תלמידים שתרגלו הרבה וקיבלו ציון נמוך, ההשפעה גדולה (שיפוע גדול) אבל הקשר חלש.</p>
-  </section>
-  <section class="panel" aria-labelledby="nA">
-    <div class="phead"><span class="pname" id="nA" style="color:var(--A)">משנים את השיפוע, בוחרים את חוזק הקשר</span><span class="chips" id="chA"></span></div>
+  <p class="lead">כל נקודה היא תלמיד: דקות תרגול ביום וציון במבחן.</p>
+  <section class="panel" aria-label="תרשים פיזור">
+    <div class="phead"><span class="chips" id="chA"></span></div>
     <div class="one">
       <div>
         <div class="plot" id="plotA"></div>
-        <div class="ctl"><label for="sA">שיפוע</label><input type="range" class="sl" id="sA" min="0.02" max="1.2" step="0.01" aria-describedby="lim"><output id="oA"></output></div>
+        <div class="ctl"><label for="sA">שיפוע</label><input type="range" class="sl" id="sA" min="-1.2" max="1.2" step="0.01" aria-describedby="lim"><output id="oA"></output></div>
         <div class="rbtns" role="group" aria-label="חוזק הקשר"><span class="lbl">חוזק הקשר (r):</span><span id="rb"></span></div>
         <p class="lim" id="lim" aria-live="polite"></p>
       </div>
-      <div class="side">
-        <div class="mean" id="mA" aria-live="polite"></div>
-        <div class="notes">
-          <p><b>חלש, בינוני, חזק:</b> לפי מוסכמה מקובלת, r של 0.1 נחשב חלש, 0.3 בינוני ו-0.5 ומעלה חזק. זו לא הגדרה מחייבת, וזה תלוי בתחום: במחקרים על התנהגות של בני אדם, מקדם של 0.3 נחשב כבר גבוה יחסית.</p>
-          <p><b>מובהקות:</b> גם כשאין שום קשר אמיתי, במדגם אפשר לקבל במקרה r שונה מ-0. מובהקות בודקת אם הקשר שמצאנו יכול היה להיווצר במקרה. היא תלויה גם בגודל המדגם, ולא רק בגודל r: במדגם גדול, גם r קטן יכול להיות מובהק.</p>
-        </div>
-      </div>
     </div>
+    <button type="button" class="tog" id="tg" aria-expanded="false" aria-controls="mA">הצגת הסבר</button>
+    <div class="mean" id="mA" aria-live="polite" hidden></div>
   </section>
   <!-- ===== קרדיט: ערכי את הטקסט בשורה הבאה ===== -->
   <footer class="credit">פיתוח: <a href="mailto:yamit@yam-data.com">yamit@yam-data.com</a></footer>
@@ -114,14 +104,16 @@ let E=[1.3515,1.1203,0.8723,0.1367,0.7939,-1.7362,0.6719,0.4823,-1.844,-0.3017,0
   let mx=m(X);X=X.map(v=>v-mx);const s=sd(X);X=X.map(v=>v/s);
   let me=m(E);E=E.map(v=>v-me);const p=E.reduce((a,v,i)=>a+v*X[i],0)/X.reduce((a,v)=>a+v*v,0);E=E.map((v,i)=>v-p*X[i]);const se=sd(E);E=E.map(v=>v/se);})();
 const SX=10, CX=50, CY=55;           // practice minutes: mean 50, SD 10. Grades centred at 55.
-const R_OPTS=[0.1,0.3,0.5,0.85];
+const R_OPTS=[0,0.3,0.85,1]; // strength |r|; the sign of r follows the sign of the slope
+const SY0=12;                        // grade SD when r = 0
 // slope = r*SDy/SDx. Grades must stay in 0-100, so SDy is capped at 19 and the largest slope depends on r
 const SY_MAX=19, B_MAX=1.2;
 const bMax=r=>Math.min(B_MAX,Math.floor(r*SY_MAX/SX*100+1e-9)/100);
 let st={bA:0.3,r:0.85},jumped=false;
 function model(r,b){
-  const sy=b*SX/r,q=Math.sqrt(Math.max(0,1-r*r));
-  return {pts:X.map((x,i)=>[CX+SX*x,CY+sy*(r*x+q*E[i])]),slope:b,err:sy*q};
+  // r = 0: no linear relationship, flat line. b = 0 with r > 0: all grades equal, r is undefined
+  const sy=r===0?SY0:Math.abs(b)*SX/r,q=Math.sqrt(Math.max(0,1-r*r)),sg=b<0?-1:1;
+  return {pts:X.map((x,i)=>[CX+SX*x,CY+sy*(sg*r*x+q*E[i])]),slope:b,err:sy*q};
 }
 const f=(x,d)=>(Math.round(x*10**d)/10**d).toFixed(d);
 const tf=(x,d)=>String(+f(x,d));
@@ -149,28 +141,37 @@ function draw(k,m,col){
 }
 const chip=(t,v,live)=>`<span class="chip ${live?'live':'fixed'}">${t?t+' ':''}<bdi dir="ltr">${v}</bdi>${live?'':' · קבוע'}</span>`;
 function render(){
-  const mx=bMax(st.r);if(st.bA>mx+1e-9){st.bA=mx;jumped=true;}
-  const A=model(st.r,st.bA);
-  draw('A',A,'var(--A)');
-  document.getElementById('chA').innerHTML=chip('שיפוע',f(st.bA,2),true)+chip('','r = '+f(st.r,2),true);
-  const sl=document.getElementById('sA');sl.value=st.bA;
-  const pct=v=>(v-0.02)/(B_MAX-0.02)*100,pv=pct(st.bA),pm=pct(mx);
-  sl.style.setProperty('--trk',`linear-gradient(to right,var(--A) 0 ${pv}%,var(--grid) ${pv}% ${pm}%,transparent ${pm}% 100%),repeating-linear-gradient(135deg,var(--muted) 0 3px,var(--paper) 3px 7px)`);document.getElementById('oA').textContent=f(st.bA,2);
-  document.getElementById('rb').innerHTML=R_OPTS.map(r=>`<button data-r="${r}" aria-pressed="${r===st.r}">${r}</button>`).join(' ');
+  const r=st.r,zero=r===0,mx=bMax(r);
+  if(!zero&&Math.abs(st.bA)>mx+1e-9){st.bA=Math.sign(st.bA)*mx;jumped=true;}
+  const b=zero?0:st.bA,neg=b<0,undef=!zero&&b===0;   // the chosen slope is kept while r = 0 is shown
+  draw('A',model(r,b),'var(--A)');
+  const rTxt=(neg?'-':'')+f(r,2);
+  document.getElementById('chA').innerHTML=(undef?'<span class="chip live"><bdi dir="ltr">r</bdi> לא מוגדר</span>':chip('','r = '+rTxt,true));
+  const sl=document.getElementById('sA');sl.value=b;sl.disabled=zero;
+  const pct=v=>(v+B_MAX)/(2*B_MAX)*100,lo=pct(Math.min(0,b)),hi=pct(Math.max(0,b)),l=pct(-mx),h=pct(mx);
+  sl.style.setProperty('--trk',`linear-gradient(to right,transparent 0 ${l}%,var(--grid) ${l}% ${lo}%,var(--A) ${lo}% ${hi}%,var(--grid) ${hi}% ${h}%,transparent ${h}% 100%),repeating-linear-gradient(135deg,var(--muted) 0 3px,var(--paper) 3px 7px)`);document.getElementById('oA').textContent=f(b,2);
+  document.getElementById('rb').innerHTML=R_OPTS.map(o=>`<button data-r="${o}" aria-pressed="${o===r}"><bdi dir="ltr">${neg&&o?'-':''}${o}</bdi></button>`).join(' ');
   document.getElementById('rb').querySelectorAll('button').forEach(x=>x.onclick=()=>{st.r=+x.dataset.r;render();});
-  document.getElementById('lim').innerHTML=mx<B_MAX?`עם קשר חלש כזה, הנקודות מפוזרות מאוד סביב הקו. כדי שהציונים יישארו בין 0 ל-100, השיפוע כאן יכול להגיע רק עד <bdi dir="ltr">${f(mx,2)}</bdi> (החלק המקווקו במחוון חסום).${jumped?` לכן השיפוע ירד ל-<bdi dir="ltr">${f(mx,2)}</bdi>.`:''}`:'';
+  document.getElementById('lim').textContent=zero?'כש-r = 0 השיפוע הוא 0.':undef?'כל הציונים זהים.':jumped?'השיפוע הוקטן כדי שהציונים יישארו בין 0 ל-100.':'';
   jumped=false;
-  const p10=st.bA*10,r=st.r;
-  document.getElementById('mA').innerHTML=
-    `<p class="ch"><span class="h">בכמה? </span>כל 10 דקות תרגול נוספות מעלות את הציון בממוצע ב-${tf(p10,1)} נקודות. ${p10<3?'ההשפעה של התרגול קטנה.':p10<8?'ההשפעה של התרגול בינונית.':'ההשפעה של התרגול גדולה.'}</p>`+
-    `<p class="ch"><span class="h">כמה בטוח? </span><bdi dir="ltr">r = ${f(r,2)}</bdi>, ${strength(r)}. `+
-    (r>=0.8?'רוב התלמידים קרובים לקו: אם יודעים כמה תלמיד תרגל, אפשר לנחש את הציון שלו די טוב.'
+  const p10=Math.abs(b)*10,mA=document.getElementById('mA');
+  if(zero){mA.innerHTML=
+    `<p class="ch"><span class="h">בכמה? </span>השיפוע הוא 0: הציון הממוצע לא עולה ולא יורד עם זמן התרגול.</p>`+
+    `<p class="ch"><span class="h">כמה בטוח? </span><bdi dir="ltr">r = 0</bdi>, אין קשר לינארי. זמן התרגול לא עוזר לנחש את הציון.</p>`;return;}
+  if(undef){mA.innerHTML=
+    `<p class="ch"><span class="h">בכמה? </span>השיפוע הוא 0: כל התלמידים קיבלו אותו ציון.</p>`+
+    `<p class="ch"><span class="h">כמה בטוח? </span>אין שונות בציונים, ולכן אי אפשר לחשב את r. זה לא אותו דבר כמו <bdi dir="ltr">r = 0</bdi>.</p>`;return;}
+  mA.innerHTML=
+    `<p class="ch"><span class="h">בכמה? </span>על כל 10 דקות תרגול נוספות, הציון ${neg?'נמוך':'גבוה'} בממוצע ב-${tf(p10,1)} נקודות. ${p10<3?'השיפוע קטן.':p10<8?'השיפוע בינוני.':'השיפוע גדול.'}</p>`+
+    `<p class="ch"><span class="h">כמה בטוח? </span><bdi dir="ltr">r = ${rTxt}</bdi>, ${strength(r)}${neg?' ושלילי':''}. `+
+    (r>=0.99?'כל התלמידים נמצאים בדיוק על הקו: אם יודעים כמה תלמיד תרגל, יודעים מה הציון שלו.'
+      :r>=0.8?'רוב התלמידים קרובים לקו: אם יודעים כמה תלמיד תרגל, אפשר לנחש את הציון שלו די טוב.'
       :r>=0.5?'חלק מהתלמידים רחוקים מהקו: הניחוש לפי זמן התרגול כבר פחות מדויק.'
-      :r>=0.3?'הרבה תלמידים רחוקים מהקו: יש מי שתרגלו הרבה וקיבלו ציון נמוך, ולהפך.'
-      :'הנקודות כמעט לא מסודרות סביב הקו: לפי זמן התרגול כמעט אי אפשר לנחש את הציון.')+`</p>`+
-    `<p class="st"><span class="h">שימו לב: </span>הזזת השיפוע לא משנה את r. כשהקו תלול יותר, גם הציונים מתפרסים על טווח רחב יותר, כך שביחס לקו התלמידים קרובים אליו באותה מידה. השיפוע אומר כמה גדולה ההשפעה, ו-r אומר כמה התלמידים צמודים לקו.</p>`;
+      :r>=0.3?`הרבה תלמידים רחוקים מהקו: יש מי שתרגלו הרבה וקיבלו ציון ${neg?'גבוה':'נמוך'}, ולהפך.`
+      :'הנקודות כמעט לא מסודרות סביב הקו: לפי זמן התרגול כמעט אי אפשר לנחש את הציון.')+`</p>`;
 }
-document.getElementById('sA').oninput=e=>{st.bA=Math.min(+e.target.value,bMax(st.r));render();};
+document.getElementById('sA').oninput=e=>{const m=bMax(st.r);st.bA=Math.max(-m,Math.min(m,+e.target.value));render();};
+document.getElementById('tg').onclick=e=>{const m=document.getElementById('mA');m.hidden=!m.hidden;e.target.textContent=m.hidden?'הצגת הסבר':'הסתרת הסבר';e.target.setAttribute('aria-expanded',!m.hidden);};
 render();
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(render,120);});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(render);
