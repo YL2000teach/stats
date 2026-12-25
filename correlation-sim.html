@@ -56,7 +56,9 @@ input.sl::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22p
 input.sl::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--A);border:3px solid var(--paper);box-shadow:0 0 0 1.5px var(--A);cursor:pointer}
 .mean{display:grid;gap:6px;margin-top:10px}
 .mean[hidden]{display:none}
-.tog{align-self:center;margin-top:4px;font:inherit;font-weight:700;border:1.5px solid var(--A);border-radius:999px;padding:5px 18px;background:var(--paper);color:var(--accent);cursor:pointer}
+.acts{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:4px}
+.tog{font:inherit;font-weight:700;border:1.5px solid var(--A);border-radius:999px;padding:5px 18px;background:var(--paper);color:var(--accent);cursor:pointer}
+.tog.rst{border-color:var(--grid);color:var(--ink)}
 .rbtns{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
 .rbtns .lbl{font-weight:700}
 .rbtns button{font:inherit;font-weight:700;border:1.5px solid var(--grid);border-radius:999px;padding:3px 12px;background:var(--paper);color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums}
@@ -89,7 +91,7 @@ input.sl::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:v
         <p class="lim" id="lim" aria-live="polite"></p>
       </div>
     </div>
-    <button type="button" class="tog" id="tg" aria-expanded="false" aria-controls="mA">הצגת הסבר</button>
+    <div class="acts"><button type="button" class="tog" id="tg" aria-expanded="false" aria-controls="mA">הצגת הסבר</button><button type="button" class="tog rst" id="rs">חזרה למצב התחלתי</button></div>
     <div class="mean" id="mA" aria-live="polite" hidden></div>
   </section>
   <!-- ===== קרדיט: ערכי את הטקסט בשורה הבאה ===== -->
@@ -172,6 +174,7 @@ function render(){
 }
 document.getElementById('sA').oninput=e=>{const m=bMax(st.r);st.bA=Math.max(-m,Math.min(m,+e.target.value));render();};
 document.getElementById('tg').onclick=e=>{const m=document.getElementById('mA');m.hidden=!m.hidden;e.target.textContent=m.hidden?'הצגת הסבר':'הסתרת הסבר';e.target.setAttribute('aria-expanded',!m.hidden);};
+document.getElementById('rs').onclick=()=>{st={bA:0.3,r:0.85};jumped=false;if(!document.getElementById('mA').hidden)document.getElementById('tg').click();render();};
 render();
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(render,120);});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(render);
